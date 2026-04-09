@@ -1,38 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My App</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reels App</title>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
     body {
-      font-family: Arial;
-      text-align: center;
-      background: #111;
+      background: black;
+      overflow: hidden;
+    }
+
+    .reel {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: white;
     }
-    button {
-      padding: 15px;
-      margin-top: 20px;
+
+    video {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 80px;
+      left: 15px;
+      z-index: 2;
+    }
+
+    .title {
       font-size: 18px;
-      border: none;
-      border-radius: 10px;
-      background: #00ffcc;
-      color: black;
+      font-weight: bold;
+    }
+
+    .desc {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .btns {
+      position: absolute;
+      right: 15px;
+      bottom: 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 2;
+    }
+
+    .btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 2;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
     }
   </style>
 </head>
+
 <body>
 
-  <h1>My First App 🚀</h1>
-  <p>Welcome to your app!</p>
+  <div class="topbar">🔥 My Reels App</div>
 
-  <button onclick="showMessage()">Click Me</button>
+  <div class="reel">
+    <video autoplay muted loop>
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
 
-  <script>
-    function showMessage() {
-      alert("App is working!");
-    }
-  </script>
+    <div class="overlay">
+      <div class="title">Sample Reel 1</div>
+      <div class="desc">This is your first reel video</div>
+    </div>
+
+    <div class="btns">
+      <div class="btn">❤</div>
+      <div class="btn">💬</div>
+      <div class="btn">↗</div>
+    </div>
+  </div>
 
 </body>
 </html>
