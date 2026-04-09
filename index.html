@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Reels App</title>
+<title>Pro Reels App</title>
 
 <style>
   * {
@@ -20,7 +20,6 @@
 
   .container {
     height: 100vh;
-    width: 100%;
     overflow-y: scroll;
     scroll-snap-type: y mandatory;
   }
@@ -30,10 +29,6 @@
     width: 100%;
     position: relative;
     scroll-snap-align: start;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: black;
   }
 
   video {
@@ -79,6 +74,7 @@
     color: white;
     font-size: 20px;
     cursor: pointer;
+    user-select: none;
   }
 
   .topbar {
@@ -90,64 +86,123 @@
     font-weight: bold;
     z-index: 10;
   }
+
+  .heart-anim {
+    position: absolute;
+    font-size: 80px;
+    color: white;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: 0.4s;
+    pointer-events: none;
+  }
+
+  .heart-anim.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">🔥 My Reels</div>
+<div class="topbar">🔥 Pro Reels</div>
 
-<div class="container">
+<div class="container" id="container">
 
   <!-- REEL 1 -->
   <div class="reel">
-    <video autoplay muted loop>
+    <video class="video" autoplay muted loop playsinline>
       <source src="https://www.w3schools.com/html/mov_bbb.mp4">
     </video>
     <div class="overlay">
       <div class="title">Reel 1</div>
-      <div class="desc">First video</div>
+      <div class="desc">Pro level feed</div>
     </div>
     <div class="actions">
-      <div class="btn">❤</div>
+      <div class="btn like">❤</div>
+      <div class="btn mute">🔊</div>
       <div class="btn">💬</div>
-      <div class="btn">↗</div>
     </div>
+    <div class="heart-anim">❤</div>
   </div>
 
   <!-- REEL 2 -->
   <div class="reel">
-    <video autoplay muted loop>
+    <video class="video" autoplay muted loop playsinline>
       <source src="https://www.w3schools.com/html/movie.mp4">
     </video>
     <div class="overlay">
       <div class="title">Reel 2</div>
-      <div class="desc">Second video</div>
+      <div class="desc">Smooth scrolling</div>
     </div>
     <div class="actions">
-      <div class="btn">❤</div>
+      <div class="btn like">❤</div>
+      <div class="btn mute">🔊</div>
       <div class="btn">💬</div>
-      <div class="btn">↗</div>
     </div>
+    <div class="heart-anim">❤</div>
   </div>
 
   <!-- REEL 3 -->
   <div class="reel">
-    <video autoplay muted loop>
+    <video class="video" autoplay muted loop playsinline>
       <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
     </video>
     <div class="overlay">
       <div class="title">Reel 3</div>
-      <div class="desc">Third video</div>
+      <div class="desc">Auto play control</div>
     </div>
     <div class="actions">
-      <div class="btn">❤</div>
+      <div class="btn like">❤</div>
+      <div class="btn mute">🔊</div>
       <div class="btn">💬</div>
-      <div class="btn">↗</div>
     </div>
+    <div class="heart-anim">❤</div>
   </div>
 
 </div>
 
+<script>
+const reels = document.querySelectorAll(".reel");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const video = entry.target.querySelector("video");
+
+    if (entry.isIntersecting) {
+      video.play();
+    } else {
+      video.pause();
+    }
+  });
+}, { threshold: 0.7 });
+
+reels.forEach(reel => observer.observe(reel));
+
+// LIKE + HEART ANIMATION
+document.querySelectorAll(".like").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    const reel = e.target.closest(".reel");
+    const heart = reel.querySelector(".heart-anim");
+
+    heart.classList.add("show");
+    setTimeout(() => heart.classList.remove("show"), 600);
+  });
+});
+
+// MUTE / UNMUTE
+document.querySelectorAll(".mute").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    const video = e.target.closest(".reel").querySelector("video");
+
+    video.muted = !video.muted;
+    btn.textContent = video.muted ? "🔊" : "🔇";
+  });
+});
+</script>
+
 </body>
-  </html>
+</html>
